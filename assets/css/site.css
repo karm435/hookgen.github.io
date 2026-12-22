@@ -665,6 +665,29 @@ a {
   font-weight: 700;
 }
 
+.page table {
+  width: 100%;
+  margin-top: 1em;
+  border-collapse: collapse;
+}
+
+.page th,
+.page td {
+  padding: 12px 0;
+  border-bottom: 2px dashed var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.page th {
+  font-weight: 700;
+}
+
+.page th + th,
+.page td + td {
+  padding-left: 20px;
+}
+
 .page a {
   overflow-wrap: anywhere;
 }

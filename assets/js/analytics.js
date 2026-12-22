@@ -1,23 +1,5 @@
-// Google Analytics and the Meta Pixel, carried over from the old site.
-// The privacy policy (section 2.4) says this website uses both. If you remove one, update that section.
-
-// Google Analytics
-(function () {
-  var id = "UA-142109932-2";
-  var script = document.createElement("script");
-  script.async = true;
-  script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-  document.head.appendChild(script);
-
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", id);
-})();
-
-// Meta Pixel
+// Meta Pixel. The privacy policy's "This website" section and its table of companies say this website uses it.
+// If you remove it, or add another tracker, update both.
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
