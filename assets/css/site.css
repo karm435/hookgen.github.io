@@ -1,0 +1,741 @@
+/* ViralHook website. The Scrapbook design from the app: graph paper, paper slips, tape and pen.
+   Colours match ScrapbookColor.swift. Blue is for the main action and pen marks, gold is for coins only. */
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("../fonts/permanent-marker.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Work Sans";
+  src: url("../fonts/work-sans.woff") format("woff");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: #f7f7f3;
+  --grid: rgba(60, 90, 140, 0.1);
+  --ink: #1b1b1f;
+  --sub: #55555e;
+  --slip: #ffffff;
+  --rule: rgba(60, 90, 140, 0.18);
+  --margin-line: rgba(229, 72, 77, 0.35);
+  --edge: rgba(27, 27, 31, 0.14);
+  --shadow: rgba(0, 0, 0, 0.13);
+  --pen: #2346ff;
+  --action: #2346ff;
+  --action-shadow: rgba(35, 70, 255, 0.3);
+  --tape-pink: rgba(255, 140, 180, 0.6);
+  --tape-blue: rgba(120, 190, 255, 0.6);
+  --tape-mint: rgba(120, 220, 170, 0.6);
+  --note-ink: #1b1b1f;
+  --pink: #ffc2d4;
+  --mint: #bff0d4;
+  --sky: #c4ddff;
+  --coin: #f2b705;
+  --coin-rim: #c48f00;
+
+  --marker: "Permanent Marker", "Marker Felt", cursive;
+  --hand: "Caveat", "Bradley Hand", cursive;
+  --work: "Work Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17171b;
+    --grid: rgba(255, 255, 255, 0.06);
+    --ink: #f1efe9;
+    --sub: #b4b2ac;
+    --slip: #26262c;
+    --rule: rgba(255, 255, 255, 0.1);
+    --edge: rgba(255, 255, 255, 0.14);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --pen: #9db0ff;
+  }
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  font-family: var(--work);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--marker);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--pen);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--slip);
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Header */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: var(--marker);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 44px;
+  height: 44px;
+}
+
+.top nav {
+  display: flex;
+  gap: 4px;
+}
+
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.top nav a:hover,
+.top nav a[aria-current] {
+  color: var(--pen);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Main action */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  color: #ffffff;
+  background: var(--action);
+  box-shadow: 0 8px 18px var(--action-shadow);
+  font-family: var(--marker);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transform: rotate(-1deg);
+  transition: transform 0.2s ease-out;
+}
+
+.button:hover {
+  transform: rotate(0deg);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+/* Hero */
+
+.hero {
+  display: grid;
+  gap: 56px;
+  padding-block: 32px 72px;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 11vw, 5.5rem);
+  line-height: 1.02;
+}
+
+.hero-copy .lead {
+  max-width: 34em;
+  margin-top: 24px;
+  font-size: 1.1875rem;
+}
+
+.hero-copy .button {
+  margin-top: 32px;
+}
+
+.hero-copy .small {
+  margin-top: 18px;
+  color: var(--sub);
+}
+
+/* Hero: pick an idea, read its hooks */
+
+.demo {
+  min-width: 0;
+}
+
+.ideas {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ideas legend {
+  padding: 0;
+  font-family: var(--marker);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 20px;
+  padding: 18px 8px 0;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  background: var(--slip);
+  box-shadow: 0 3px 8px var(--shadow);
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.chip:nth-child(odd) span {
+  transform: rotate(-1deg);
+}
+
+.chip:nth-child(even) span {
+  transform: rotate(1deg);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--pen);
+  outline-offset: 8px;
+}
+
+.chip svg {
+  display: none;
+  position: absolute;
+  inset: -8px -10px;
+  width: calc(100% + 20px);
+  height: calc(100% + 16px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.chip path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chip input:checked ~ svg {
+  display: block;
+  animation: pen-loop 0.5s ease-out both;
+}
+
+.hooks {
+  margin-top: 36px;
+}
+
+.hooks ul {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hooks ul + ul {
+  margin-top: 18px;
+}
+
+/* One list at a time, where the browser can tell which idea is picked. */
+@supports selector(:has(a)) {
+  .hooks ul {
+    display: none;
+  }
+
+  .hooks ul + ul {
+    margin-top: 0;
+  }
+
+  .demo:has(#idea-meals:checked) #hooks-meals,
+  .demo:has(#idea-japan:checked) #hooks-japan,
+  .demo:has(#idea-guitar:checked) #hooks-guitar {
+    display: grid;
+  }
+}
+
+.hook {
+  position: relative;
+  padding: 0.75em 0.9em 0.85em;
+  color: var(--note-ink);
+  box-shadow: 0 6px 14px var(--shadow);
+  font-family: var(--hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hook span {
+  display: block;
+  animation: write 0.8s steps(18) both;
+}
+
+/* The first hook sits on a ruled notebook slip, taped down. */
+.hook:nth-child(1) {
+  padding-left: 1.9em;
+  color: var(--ink);
+  background-color: var(--slip);
+  background-image:
+    linear-gradient(var(--margin-line), var(--margin-line)),
+    linear-gradient(transparent calc(100% - 1px), var(--rule) calc(100% - 1px));
+  background-repeat: no-repeat, repeat-y;
+  background-position: 1.4em 0, 0 0.55em;
+  background-size: 1px 100%, 100% 1.3em;
+  transform: rotate(-1.2deg);
+}
+
+.hook:nth-child(1)::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 34%;
+  width: 84px;
+  height: 24px;
+  background: var(--tape-pink);
+  transform: rotate(-5deg);
+}
+
+.hook:nth-child(2) {
+  background: var(--mint);
+  transform: rotate(0.6deg);
+}
+
+.hook:nth-child(2) span {
+  animation-delay: 0.3s;
+}
+
+.hook:nth-child(3) {
+  background: var(--sky);
+  transform: rotate(-0.7deg);
+}
+
+.hook:nth-child(3) span {
+  animation-delay: 0.6s;
+}
+
+.demo .small {
+  margin-top: 22px;
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+  }
+}
+
+@keyframes pen-loop {
+  from {
+    clip-path: inset(-6px 100% -6px -6px);
+  }
+  to {
+    clip-path: inset(-6px -6px -6px -6px);
+  }
+}
+
+/* App screens, taped to the page */
+
+.screen {
+  position: relative;
+  width: min(100%, 280px);
+  margin: 0 auto;
+  transform: rotate(var(--tilt, 0deg));
+}
+
+.screen img {
+  width: 100%;
+  border: 1px solid var(--edge);
+  border-radius: 30px;
+  box-shadow: 0 14px 30px var(--shadow);
+}
+
+.screen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 27px;
+  background: var(--tape, var(--tape-pink));
+  transform: rotate(3deg);
+}
+
+/* Hook, image, video */
+
+.steps {
+  padding-block: 56px 72px;
+}
+
+.steps h2,
+.costs h2 {
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+}
+
+.steps ul {
+  display: grid;
+  gap: 72px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps h3 {
+  font-size: 1.5rem;
+}
+
+.steps li p {
+  max-width: 36em;
+  margin-top: 10px;
+}
+
+.steps .screen {
+  margin-top: 44px;
+}
+
+/* Free, Pro and coins on a notebook page */
+
+.costs {
+  display: grid;
+  gap: 64px;
+  align-items: center;
+  padding-block: 56px 80px;
+}
+
+.sheet {
+  position: relative;
+  padding: 60px clamp(20px, 5vw, 52px) 48px;
+  border-radius: 4px;
+  background-color: var(--slip);
+  background-image: radial-gradient(circle, var(--paper) 5px, transparent 5.5px);
+  background-repeat: round no-repeat;
+  background-position: 0 12px;
+  background-size: 26px 16px;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.costs dl {
+  margin: 28px 0 0;
+}
+
+.costs dl > div {
+  padding-block: 20px;
+  border-top: 2px dashed var(--rule);
+}
+
+.costs dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--marker);
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.costs dd {
+  margin: 6px 0 0;
+}
+
+.coin {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--coin-rim);
+  border-radius: 50%;
+  background: var(--coin);
+}
+
+.costs figcaption {
+  margin-top: 20px;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Last note */
+
+.last {
+  position: relative;
+  max-width: 620px;
+  margin: 24px auto 104px;
+  transform: rotate(-1deg);
+  filter: drop-shadow(0 8px 12px var(--shadow));
+}
+
+.last::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -13px;
+  left: calc(50% - 52px);
+  width: 104px;
+  height: 27px;
+  background: var(--tape-blue);
+  transform: rotate(4deg);
+}
+
+.last > div {
+  padding: 52px 24px 64px;
+  color: var(--note-ink);
+  background: var(--pink);
+  text-align: center;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    93.75% calc(100% - 12px), 87.5% 100%, 81.25% calc(100% - 12px), 75% 100%,
+    68.75% calc(100% - 12px), 62.5% 100%, 56.25% calc(100% - 12px), 50% 100%,
+    43.75% calc(100% - 12px), 37.5% 100%, 31.25% calc(100% - 12px), 25% 100%,
+    18.75% calc(100% - 12px), 12.5% 100%, 6.25% calc(100% - 12px), 0 100%
+  );
+}
+
+.last h2 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+.last .button {
+  margin-top: 28px;
+}
+
+.last .button:focus-visible {
+  outline-color: var(--note-ink);
+}
+
+/* Text pages */
+
+.page {
+  width: min(100% - 32px, 760px);
+  margin: 20px auto 88px;
+}
+
+.page h1 {
+  font-size: clamp(2rem, 7vw, 2.75rem);
+}
+
+.page h2 {
+  margin-top: 2.1em;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.page h3 {
+  margin-top: 1.7em;
+  font-family: var(--work);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.page p,
+.page ul {
+  margin-top: 0.8em;
+}
+
+.page ul {
+  padding-left: 1.25em;
+}
+
+.page li + li {
+  margin-top: 0.5em;
+}
+
+.page strong {
+  font-weight: 700;
+}
+
+.page a {
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+.foot {
+  padding-block: 28px 44px;
+  border-top: 2px dashed var(--rule);
+  background: var(--paper);
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.foot li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.foot p {
+  margin-top: 12px;
+  color: var(--sub);
+  font-size: 0.9375rem;
+}
+
+/* Wider windows */
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+    padding-block: 48px 96px;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  /* Text and screens line up across the three columns. */
+  .steps ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 0 48px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+
+  .costs {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
